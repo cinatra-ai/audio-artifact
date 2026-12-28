@@ -19,8 +19,8 @@
  * controls), not the whole file. No autoplay — playback is always
  * user-initiated.
  *
- * This is the extension-owned renderer for the `detail` slot. It consumes ONLY
- * the host-supplied authorized snapshot and requests no host ports.
+ * This is the extension-owned renderer for the `detail` and `preview`
+ * slots. It consumes ONLY the host-supplied authorized snapshot and requests no host ports.
  *
  * NEVER-BLANK: no playable address on any road (an unmaterialized or expired
  * representation, or otherwise malformed content) degrades to an inline notice
