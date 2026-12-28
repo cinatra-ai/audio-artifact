@@ -124,11 +124,28 @@ describe("package.json manifest — the system-base audio identity", () => {
     expect(pkg.cinatra.artifact.ui.renderers.detail.representations).toEqual(["audio/*"]);
   });
 
+  it("names the exact forms it serves inline on the preview slot, drawn by the detail player", () => {
+    const { detail, preview } = pkg.cinatra.artifact.ui.renderers;
+    expect(preview.entry).toBe(detail.entry);
+    expect(preview.propsApiVersion).toBe(detail.propsApiVersion);
+    expect(preview.representations).toEqual([
+      "audio/mpeg",
+      "audio/mp4",
+      "audio/x-m4a",
+      "audio/ogg",
+      "audio/wav",
+      "audio/x-wav",
+      "audio/webm",
+      "audio/flac",
+      "audio/aac",
+    ]);
+  });
+
   it("declares a strict v1 ui block bound to the host SDK ABI", () => {
     const ui = pkg.cinatra.artifact.ui;
     expect(ui.abiVersion).toBe(1);
     expect(ui.sdkAbiRange).toBe("^2.5.0");
-    expect(Object.keys(ui.renderers)).toEqual(["detail", "listRow"]);
+    expect(Object.keys(ui.renderers)).toEqual(["detail", "preview", "listRow"]);
   });
 
   it("the detail renderer requests NO host ports (the no-ports contract)", () => {

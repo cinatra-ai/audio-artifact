@@ -72,6 +72,21 @@
               "audio/*"
             ]
           },
+          "preview": {
+            "entry": "./src/renderers/detail.tsx",
+            "propsApiVersion": 2,
+            "representations": [
+              "audio/mpeg",
+              "audio/mp4",
+              "audio/x-m4a",
+              "audio/ogg",
+              "audio/wav",
+              "audio/x-wav",
+              "audio/webm",
+              "audio/flac",
+              "audio/aac"
+            ]
+          },
           "listRow": {
             "entry": "./src/renderers/list-row.tsx",
             "propsApiVersion": 1

@@ -1,7 +1,7 @@
 // `@cinatra-ai/audio-artifact` — the system-base audio renderer.
 //
-// A renderer artifact: it ships a `detail`-slot renderer for the `audio/*`
-// representation. It carries no matcher — audio rows resolve to this renderer
+// A renderer artifact: it ships one player, for the `audio/*` representation in
+// the `detail` slot and for its exact inline forms in `preview`. It carries no matcher — audio rows resolve to this renderer
 // through the representation provider, not through a semantic classifier.
 //
 // Per the ratified upload-typing ruling (epic cinatra#1785, owner entry 106-B),
@@ -26,7 +26,8 @@ export {
 
 /** The closed v1 renderer-slot names (`detail` = the artifact detail view;
  * `preview` = the neutral inline preview; `listRow` = the row icon in the
- * Artifacts list). This base ships `detail` and `listRow`. */
+ * Artifacts list). This base draws both `detail` and `preview` with one player;
+ * `preview` names the exact forms it serves inline. */
 export type ArtifactUiSlot = "detail" | "preview" | "listRow";
 
 /** A single slot renderer. v1 requests NO host ports — only these three keys. */
@@ -61,6 +62,21 @@ export const audioArtifactManifest: AudioArtifactManifest = {
         entry: "./src/renderers/detail.tsx",
         propsApiVersion: 2,
         representations: ["audio/*"],
+      },
+      preview: {
+        entry: "./src/renderers/detail.tsx",
+        propsApiVersion: 2,
+        representations: [
+          "audio/mpeg",
+          "audio/mp4",
+          "audio/x-m4a",
+          "audio/ogg",
+          "audio/wav",
+          "audio/x-wav",
+          "audio/webm",
+          "audio/flac",
+          "audio/aac",
+        ],
       },
       listRow: {
         entry: "./src/renderers/list-row.tsx",
